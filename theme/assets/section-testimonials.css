@@ -1,0 +1,16 @@
+.purogy-tm { padding: 72px 0; }
+.purogy-tm__eyebrow { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; text-align: center; }
+.purogy-tm__heading { margin: 0 0 16px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1; text-align: center; font-weight: 800; letter-spacing: -0.02em; max-width: 24ch; margin-left: auto; margin-right: auto; }
+.purogy-tm__stats { display: flex; gap: 10px; align-items: center; justify-content: center; margin-bottom: 36px; font-size: 14px; opacity: 0.85; }
+.purogy-tm__stars { color: #F59E0B; letter-spacing: 2px; font-size: 16px; }
+.purogy-tm__grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 800px) { .purogy-tm__grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+.purogy-tm__card { margin: 0; background: white; border-radius: 18px; padding: 26px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06); display: flex; flex-direction: column; gap: 14px; }
+.purogy-tm__starline { color: #F59E0B; letter-spacing: 2px; font-size: 14px; }
+.purogy-tm__quote { margin: 0; font-size: 16px; line-height: 1.55; flex: 1; }
+.purogy-tm__quote::before { content: '\201C'; }
+.purogy-tm__quote::after { content: '\201D'; }
+.purogy-tm__cite { display: flex; align-items: center; gap: 12px; font-style: normal; font-size: 14px; }
+.purogy-tm__cite small { display: block; opacity: 0.6; font-size: 12px; }
+.purogy-tm__avatar { width: 36px; height: 36px; border-radius: 999px; object-fit: cover; }
+.purogy-tm__avatar--placeholder { background: #0EA5E9; color: white; display: grid; place-items: center; font-weight: 700; font-size: 14px; text-transform: uppercase; }

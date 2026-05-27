@@ -1,0 +1,95 @@
+{% comment %}
+  Purogy — sticky urgency announcement bar with optional countdown timer.
+  Place at the very top of templates. Hides automatically after the countdown ends.
+{% endcomment %}
+
+{{ 'section-announcement-countdown.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="purogy-announcement color-{{ section.settings.color_scheme }} gradient"
+  data-end-iso="{{ section.settings.end_datetime }}"
+  data-hide-after-end="{{ section.settings.hide_after_end }}"
+>
+  <div class="page-width purogy-announcement__inner">
+    {%- if section.settings.icon != blank -%}
+      <span class="purogy-announcement__icon" aria-hidden="true">{{ section.settings.icon }}</span>
+    {%- endif -%}
+
+    <p class="purogy-announcement__message">
+      {%- if section.settings.link != blank -%}
+        <a href="{{ section.settings.link }}" class="purogy-announcement__link">{{ section.settings.message }}</a>
+      {%- else -%}
+        {{ section.settings.message }}
+      {%- endif -%}
+    </p>
+
+    {%- if section.settings.show_countdown and section.settings.end_datetime != blank -%}
+      <div class="purogy-announcement__countdown" data-purogy-countdown>
+        <span data-d>00</span><em>d</em>
+        <span data-h>00</span><em>h</em>
+        <span data-m>00</span><em>m</em>
+        <span data-s>00</span><em>s</em>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  (function () {
+    var el = document.currentScript.previousElementSibling;
+    if (!el) return;
+    var endIso = el.dataset.endIso;
+    if (!endIso) return;
+    var end = new Date(endIso).getTime();
+    if (isNaN(end)) return;
+    var hideAfter = el.dataset.hideAfterEnd === 'true';
+    var nodes = el.querySelectorAll('[data-purogy-countdown] span');
+    if (!nodes.length) return;
+    var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+    var tick = function () {
+      var diff = end - Date.now();
+      if (diff <= 0) {
+        if (hideAfter) el.style.display = 'none';
+        nodes[0].textContent = '00';
+        nodes[1].textContent = '00';
+        nodes[2].textContent = '00';
+        nodes[3].textContent = '00';
+        clearInterval(timer);
+        return;
+      }
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor((diff % 86400000) / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var s = Math.floor((diff % 60000) / 1000);
+      nodes[0].textContent = pad(d);
+      nodes[1].textContent = pad(h);
+      nodes[2].textContent = pad(m);
+      nodes[3].textContent = pad(s);
+    };
+    tick();
+    var timer = setInterval(tick, 1000);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Announcement countdown",
+  "settings": [
+    { "type": "text", "id": "icon", "label": "Leading icon (emoji or text)", "default": "✨" },
+    { "type": "text", "id": "message", "label": "Message", "default": "Launch offer: free shipping over $50 CAD" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "checkbox", "id": "show_countdown", "label": "Show countdown", "default": true },
+    { "type": "text", "id": "end_datetime", "label": "Countdown end (ISO 8601, e.g. 2026-12-31T23:59:59Z)" },
+    { "type": "checkbox", "id": "hide_after_end", "label": "Hide bar when countdown ends", "default": false },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-4"
+    }
+  ],
+  "presets": [
+    { "name": "Announcement countdown" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,76 @@
+{% comment %}
+  Purogy — sticky add-to-cart bar that appears after the user scrolls past
+  the main product form. Mobile + desktop friendly.
+{% endcomment %}
+
+{{ 'section-sticky-atc.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+-%}
+
+<aside class="purogy-sticky" data-purogy-sticky aria-hidden="true">
+  <div class="page-width purogy-sticky__inner">
+    <div class="purogy-sticky__product">
+      {%- if product.featured_image -%}
+        {{ product.featured_image | image_url: width: 120 | image_tag:
+          loading: 'lazy',
+          widths: '60, 90, 120',
+          class: 'purogy-sticky__img'
+        }}
+      {%- endif -%}
+      <div class="purogy-sticky__copy">
+        <strong class="purogy-sticky__title">{{ product.title | escape }}</strong>
+        <span class="purogy-sticky__price">
+          {%- render 'price', product: product, use_variant: true -%}
+        </span>
+      </div>
+    </div>
+    <form method="post" action="{{ routes.cart_add_url }}" class="purogy-sticky__form">
+      <input type="hidden" name="id" value="{{ variant.id }}">
+      <input type="number" name="quantity" value="1" min="1" class="purogy-sticky__qty" aria-label="Quantity">
+      <button
+        type="submit"
+        name="add"
+        class="button button--primary purogy-sticky__cta"
+        {% unless variant.available %}disabled{% endunless %}
+      >
+        {% if variant.available %}{{ section.settings.cta_label | default: 'Add to cart' }}{% else %}Sold out{% endif %}
+      </button>
+    </form>
+  </div>
+</aside>
+
+<script>
+  (function () {
+    var bar = document.querySelector('[data-purogy-sticky]');
+    if (!bar) return;
+    var trigger = document.querySelector('product-info, .product__info-wrapper') || document.body;
+    var threshold = 400;
+    var rect = trigger.getBoundingClientRect();
+    var startOffset = window.scrollY + rect.top + Math.min(rect.height, 600);
+
+    function onScroll() {
+      var show = window.scrollY > startOffset;
+      bar.classList.toggle('is-visible', show);
+      bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Sticky add-to-cart",
+  "tag": "section",
+  "class": "section purogy-sticky-section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "cta_label", "label": "CTA label", "default": "Add to cart" }
+  ],
+  "presets": [
+    { "name": "Sticky add-to-cart" }
+  ]
+}
+{% endschema %}

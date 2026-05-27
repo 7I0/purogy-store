@@ -29,3 +29,7 @@ tmp/
 
 # Theme build artifacts
 theme/.shopifycli.theme.json
+
+# MCP config holds the admin token — keep local only
+.cursor/mcp.json
+!.cursor/mcp.example.json

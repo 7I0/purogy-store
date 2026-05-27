@@ -1,0 +1,57 @@
+{% comment %}
+  Purogy — horizontal strip of trust badges. Use under heroes and on PDP.
+{% endcomment %}
+
+{{ 'section-trust-strip.css' | asset_url | stylesheet_tag }}
+
+<section class="purogy-trust color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    <ul class="purogy-trust__grid">
+      {%- for block in section.blocks -%}
+        <li class="purogy-trust__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.icon != blank -%}
+            <span class="purogy-trust__icon" aria-hidden="true">{{ block.settings.icon }}</span>
+          {%- endif -%}
+          <div>
+            <strong class="purogy-trust__label">{{ block.settings.label }}</strong>
+            {%- if block.settings.sub != blank -%}
+              <span class="purogy-trust__sub">{{ block.settings.sub }}</span>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust strip",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "trust",
+      "name": "Trust item",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icon (emoji)", "default": "🛡️" },
+        { "type": "text", "id": "label", "label": "Label", "default": "90-day guarantee" },
+        { "type": "text", "id": "sub", "label": "Sub-label", "default": "Love it or your money back" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust strip",
+      "blocks": [
+        { "type": "trust", "settings": { "icon": "🚚", "label": "Free shipping $50+", "sub": "1–3 day Canada delivery" } },
+        { "type": "trust", "settings": { "icon": "🍃", "label": "Septic & greywater safe", "sub": "Plant-based, biodegradable" } },
+        { "type": "trust", "settings": { "icon": "🧪", "label": "Lab tested", "sub": "Active oxygen formula" } },
+        { "type": "trust", "settings": { "icon": "🛡️", "label": "90-day guarantee", "sub": "Love it or money back" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+{
+  "name": "purogy",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Workspace for the purogy.co Shopify store",
+  "scripts": {
+    "products:create": "node scripts/01-products.mjs",
+    "discounts:create": "node scripts/02-discounts-shipping.mjs",
+    "theme:pull": "shopify theme pull --store purogy.co --path theme",
+    "theme:dev": "shopify theme dev --store purogy.co --path theme",
+    "theme:push:draft": "node scripts/03-publish-theme.mjs",
+    "theme:check": "shopify theme check --path theme",
+    "theme:list": "shopify theme list --store purogy.co",
+    "go": "npm run products:create && npm run discounts:create && npm run theme:push:draft"
+  },
+  "devDependencies": {
+    "@shopify/cli": "^4.1.0"
+  }
+}

@@ -1,0 +1,134 @@
+{% comment %}
+  Purogy — frequently-bought-together cross-sell.
+  Picks up to 2 manually-selected products via blocks and shows them with
+  a single "add bundle to cart" button.
+{% endcomment %}
+
+{{ 'section-fbt.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign current = product
+  assign related = ''
+  for block in section.blocks
+    assign p = all_products[block.settings.product]
+    if p != blank and p.handle != current.handle
+      assign related = related | append: p.handle | append: ','
+    endif
+  endfor
+  assign related_handles = related | split: ',' | uniq | compact
+-%}
+
+<section class="purogy-fbt color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="purogy-fbt__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <form
+      method="post"
+      action="{{ routes.cart_add_url }}"
+      class="purogy-fbt__form"
+      id="purogy-fbt-{{ section.id }}"
+    >
+      <div class="purogy-fbt__lineup">
+        <label class="purogy-fbt__product is-current">
+          <input type="checkbox" name="items[][id]" value="{{ current.selected_or_first_available_variant.id }}" checked disabled>
+          <span class="purogy-fbt__media">
+            {%- if current.featured_image -%}
+              {{ current.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 180, 240' }}
+            {%- endif -%}
+          </span>
+          <span class="purogy-fbt__info">
+            <strong>{{ current.title | escape }}</strong>
+            <span>{{ current.price | money }}</span>
+          </span>
+        </label>
+
+        {%- for handle in related_handles -%}
+          {%- assign p = all_products[handle] -%}
+          {%- if p != blank -%}
+            <span class="purogy-fbt__plus" aria-hidden="true">+</span>
+            <label class="purogy-fbt__product">
+              <input
+                type="checkbox"
+                name="items[][id]"
+                value="{{ p.selected_or_first_available_variant.id }}"
+                form="purogy-fbt-{{ section.id }}"
+                checked
+                data-fbt-check
+              >
+              <span class="purogy-fbt__media">
+                {%- if p.featured_image -%}
+                  {{ p.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 180, 240' }}
+                {%- endif -%}
+              </span>
+              <span class="purogy-fbt__info">
+                <strong>{{ p.title | escape }}</strong>
+                <span>{{ p.price | money }}</span>
+              </span>
+            </label>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="purogy-fbt__cta">
+        <div class="purogy-fbt__total">
+          <small>Bundle total</small>
+          <strong data-fbt-total>—</strong>
+        </div>
+        <button type="submit" name="add" class="button button--primary purogy-fbt__btn">
+          {{ section.settings.cta_label | default: 'Add bundle to cart' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var form = document.getElementById('purogy-fbt-{{ section.id }}');
+    if (!form) return;
+    var totalEl = form.querySelector('[data-fbt-total]');
+    var prices = [];
+    form.querySelectorAll('.purogy-fbt__product').forEach(function (label) {
+      var span = label.querySelector('.purogy-fbt__info span:last-child');
+      var raw = span ? span.textContent.replace(/[^\d.,-]/g, '').replace(/,/g, '') : '0';
+      prices.push(parseFloat(raw) || 0);
+    });
+    var checks = Array.prototype.slice.call(form.querySelectorAll('input[name="items[][id]"]'));
+    function recalc() {
+      var sum = 0;
+      checks.forEach(function (c, i) { if (c.checked) sum += prices[i] || 0; });
+      if (totalEl) totalEl.textContent = '$' + sum.toFixed(2);
+    }
+    checks.forEach(function (c) { c.addEventListener('change', recalc); });
+    recalc();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Bought together",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pair it with" },
+    { "type": "text", "id": "cta_label", "label": "CTA label", "default": "Add bundle to cart" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Related product",
+      "limit": 2,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Frequently bought together" }
+  ]
+}
+{% endschema %}

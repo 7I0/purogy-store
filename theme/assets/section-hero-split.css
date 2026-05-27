@@ -1,0 +1,99 @@
+.purogy-hero { padding: 48px 0 64px; }
+.purogy-hero__grid {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .purogy-hero { padding: 80px 0 96px; }
+  .purogy-hero__grid { grid-template-columns: 1.05fr 1fr; gap: 64px; }
+}
+.purogy-hero__eyebrow {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.purogy-hero__heading {
+  margin: 0 0 18px;
+  font-size: clamp(36px, 5.2vw, 60px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+.purogy-hero__subheading {
+  margin: 0 0 28px;
+  font-size: clamp(16px, 1.6vw, 19px);
+  line-height: 1.55;
+  max-width: 56ch;
+  opacity: 0.85;
+}
+.purogy-hero__ctas { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 32px; }
+.purogy-hero__cta { padding: 18px 28px; font-size: 16px; font-weight: 600; }
+.purogy-hero__cta-secondary {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 2px solid currentColor;
+  padding: 4px 2px;
+}
+.purogy-hero__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.purogy-hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: rgba(15, 23, 42, 0.06);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.color-scheme-3 .purogy-hero__pill, .color-scheme-4 .purogy-hero__pill {
+  background: rgba(255, 255, 255, 0.14);
+}
+.purogy-hero__media { position: relative; }
+.purogy-hero__image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--purogy-hero-radius, 24px);
+  object-fit: cover;
+}
+.purogy-hero__image--placeholder {
+  aspect-ratio: 4/3;
+  background: rgba(14, 165, 233, 0.12);
+  display: grid;
+  place-items: center;
+}
+.purogy-hero__placeholder-svg { width: 60%; opacity: 0.4; }
+.purogy-hero__badge {
+  position: absolute;
+  bottom: -18px;
+  right: -8px;
+  background: white;
+  color: #0F172A;
+  padding: 14px 18px;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.15);
+  display: grid;
+  gap: 2px;
+}
+.purogy-hero__badge strong { font-size: 22px; font-weight: 800; }
+.purogy-hero__badge span { font-size: 12px; opacity: 0.7; }
+@media (max-width: 640px) {
+  .purogy-hero__badge { right: 50%; transform: translateX(50%); }
+}

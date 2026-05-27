@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 100" role="img" aria-label="Purogy">
+  <defs>
+    <linearGradient id="purogy-drop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0EA5E9"/>
+      <stop offset="1" stop-color="#0369A1"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8 14)">
+    <path d="M36 0c12 16 22 28 22 42a22 22 0 0 1-44 0c0-14 10-26 22-42z" fill="url(#purogy-drop)"/>
+    <circle cx="28" cy="34" r="6" fill="#FFFFFF" opacity="0.55"/>
+  </g>
+  <g transform="translate(86 0)" font-family="'Geist','Inter',system-ui,sans-serif" font-weight="800" font-size="64" letter-spacing="-2" fill="#0F172A">
+    <text y="68">purogy</text>
+  </g>
+</svg>

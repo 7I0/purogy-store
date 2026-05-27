@@ -1,0 +1,39 @@
+{% comment %}
+  Purogy — free-shipping progress bar for cart drawer & cart page.
+  Reads threshold from settings.free_shipping_threshold (in cents).
+  Currency: configured via settings.free_shipping_threshold_currency (display only).
+
+  Usage:
+    {% render 'purogy-free-shipping-bar' %}
+{% endcomment %}
+
+{{ 'snippet-free-shipping-bar.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign threshold = settings.free_shipping_threshold | default: 5000
+  assign subtotal = cart.total_price | default: 0
+  assign remaining = threshold | minus: subtotal
+  if remaining < 0
+    assign remaining = 0
+  endif
+  assign pct = subtotal | times: 100 | divided_by: threshold
+  if pct > 100
+    assign pct = 100
+  endif
+-%}
+
+<div class="purogy-fsb" data-purogy-fsb data-threshold="{{ threshold }}">
+  {%- if remaining > 0 -%}
+    <p class="purogy-fsb__msg">
+      You're <strong>{{ remaining | money_without_trailing_zeros }}</strong> away from <strong>free shipping</strong>
+    </p>
+  {%- else -%}
+    <p class="purogy-fsb__msg purogy-fsb__msg--unlocked">
+      <span aria-hidden="true">🎉</span> You've unlocked <strong>free shipping</strong>
+    </p>
+  {%- endif -%}
+
+  <div class="purogy-fsb__track" role="progressbar" aria-valuemin="0" aria-valuemax="{{ threshold }}" aria-valuenow="{{ subtotal }}">
+    <div class="purogy-fsb__fill" style="width: {{ pct }}%;"></div>
+  </div>
+</div>

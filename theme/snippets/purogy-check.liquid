@@ -1,0 +1,8 @@
+{%- case state -%}
+  {%- when 'check' -%}
+    <span class="purogy-check purogy-check--yes" aria-label="Yes">✓</span>
+  {%- when 'partial' -%}
+    <span class="purogy-check purogy-check--partial" aria-label="Partial">~</span>
+  {%- else -%}
+    <span class="purogy-check purogy-check--no" aria-label="No">✗</span>
+{%- endcase -%}

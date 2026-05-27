@@ -1,0 +1,20 @@
+name = "Purogy Checkout"
+client_id = "662a772b8f39ea82cfe1ded4a99fdf09"
+application_url = "https://purogy.co"
+embedded = false
+
+[access_scopes]
+scopes = "read_products,write_products,read_orders,write_orders,read_discounts,write_discounts"
+
+[auth]
+redirect_urls = [ "https://purogy.co/auth/callback" ]
+
+[webhooks]
+api_version = "2026-01"
+
+[pos]
+embedded = false
+
+[build]
+automatically_update_urls_on_dev = false
+include_config_on_deploy = true

@@ -1,0 +1,14 @@
+api_version = "2026-01"
+
+[[extensions]]
+type = "ui_extension"
+name = "Purogy shipping banner"
+handle = "purogy-shipping-banner"
+
+[[extensions.targeting]]
+module = "./src/Checkout.tsx"
+target = "purchase.checkout.block.render"
+
+[[extensions.targeting]]
+module = "./src/ThankYou.tsx"
+target = "purchase.thank-you.block.render"

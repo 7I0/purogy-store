@@ -1,0 +1,12 @@
+.purogy-faq { padding: 72px 0; }
+.purogy-faq__inner { max-width: 780px; margin: 0 auto; }
+.purogy-faq__eyebrow { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; text-align: center; }
+.purogy-faq__heading { margin: 0 0 36px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1; text-align: center; font-weight: 800; letter-spacing: -0.02em; }
+.purogy-faq__list { display: grid; gap: 12px; }
+.purogy-faq__item { background: white; border-radius: 14px; padding: 4px 22px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); border: 1px solid rgba(15, 23, 42, 0.05); }
+.purogy-faq__q { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; cursor: pointer; font-weight: 600; font-size: 16px; list-style: none; }
+.purogy-faq__q::-webkit-details-marker { display: none; }
+.purogy-faq__chev { font-size: 24px; font-weight: 400; line-height: 1; transition: transform 0.2s ease; flex-shrink: 0; opacity: 0.6; }
+.purogy-faq__item[open] .purogy-faq__chev { transform: rotate(45deg); }
+.purogy-faq__a { padding: 0 0 18px; font-size: 15px; line-height: 1.6; opacity: 0.85; }
+.purogy-faq__a p { margin: 0 0 10px; }

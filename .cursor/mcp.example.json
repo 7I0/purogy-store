@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "purogy-storefront": {
+      "url": "https://purogy.co/api/mcp",
+      "description": "Read-only Shopify Storefront MCP for purogy.co (catalog, cart, policies). No auth required."
+    },
+    "purogy-admin": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "shopify-mcp@latest",
+        "--clientId",
+        "YOUR_CLIENT_ID",
+        "--clientSecret",
+        "YOUR_CLIENT_SECRET",
+        "--domain",
+        "1xf71m-6q.myshopify.com"
+      ],
+      "description": "Admin API via Dev Dashboard client credentials. Install the app on your store first, then reload MCP servers."
+    },
+    "shopify-dev": {
+      "command": "npx",
+      "args": ["-y", "@shopify/dev-mcp@latest"],
+      "description": "Official Shopify Dev MCP for documentation/API reference lookups."
+    }
+  }
+}
