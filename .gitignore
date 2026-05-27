@@ -1,0 +1,31 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Shopify
+.shopify/
+*.shopifyignore
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Logs / tmp
+logs/
+*.log
+tmp/
+
+# Theme build artifacts
+theme/.shopifycli.theme.json
