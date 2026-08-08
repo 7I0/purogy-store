@@ -3,7 +3,6 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "vendor": { "type": "text", "settings": { "text": "{{ section.settings.vendor }}", "text_style": "uppercase" } },
         "title": { "type": "title", "settings": {} },
         "price": { "type": "price", "settings": {} },
         "rating": { "type": "rating", "settings": {} },

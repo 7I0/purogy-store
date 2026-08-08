@@ -136,24 +136,19 @@
         "color_scheme": "scheme-2"
       }
     },
-    "email-signup-banner": {
-      "type": "email-signup-banner",
+    "newsletter": {
+      "type": "newsletter",
       "blocks": {
         "heading": { "type": "heading", "settings": { "heading": "Get $5 off your first order", "heading_size": "h1" } },
-        "paragraph": { "type": "paragraph", "settings": { "paragraph": "<p>Join the Purogy list for laundry hacks, restocks, and the occasional very Canadian joke.</p>" } },
+        "paragraph": { "type": "paragraph", "settings": { "text": "<p>Join the Purogy list for laundry hacks, restocks, and the occasional very Canadian joke.</p>" } },
         "email_form": { "type": "email_form", "settings": {} }
       },
       "block_order": ["heading", "paragraph", "email_form"],
       "settings": {
-        "image_overlay_opacity": 0,
-        "image_height": "medium",
-        "desktop_content_position": "middle-center",
-        "show_background_image": false,
-        "show_text_box": true,
-        "desktop_content_alignment": "center",
         "color_scheme": "scheme-3",
-        "image_behavior": "none",
-        "mobile_content_alignment": "center"
+        "full_width": true,
+        "padding_top": 72,
+        "padding_bottom": 72
       }
     }
   },
@@ -166,6 +161,6 @@
     "testimonials-carousel",
     "comparison-table",
     "faq-accordion",
-    "email-signup-banner"
+    "newsletter"
   ]
 }

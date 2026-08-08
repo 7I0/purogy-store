@@ -213,6 +213,19 @@ async function uploadImage(productId, filePath, altText) {
 }
 
 async function addToCollection(productIds, collectionId) {
+  // Get current members and only add missing ones (collectionAddProducts errors on duplicates)
+  const cur = await gql(
+    `query ($id: ID!) {
+      collection(id: $id) { products(first: 250) { nodes { id } } }
+    }`,
+    { id: collectionId }
+  );
+  const present = new Set((cur.collection?.products?.nodes || []).map((n) => n.id));
+  const missing = productIds.filter((id) => !present.has(id));
+  if (missing.length === 0) {
+    console.log(`✓ All ${productIds.length} products already in collection`);
+    return;
+  }
   await gql(
     `mutation ($id: ID!, $productIds: [ID!]!) {
       collectionAddProducts(id: $id, productIds: $productIds) {
@@ -220,9 +233,9 @@ async function addToCollection(productIds, collectionId) {
         userErrors { field message }
       }
     }`,
-    { id: collectionId, productIds }
+    { id: collectionId, productIds: missing }
   );
-  console.log(`  · Added ${productIds.length} products to collection`);
+  console.log(`+ Added ${missing.length} product(s) to collection`);
 }
 
 async function main() {

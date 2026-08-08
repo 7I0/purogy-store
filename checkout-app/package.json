@@ -1,21 +1,20 @@
 {
   "name": "purogy-checkout-app",
   "private": true,
-  "version": "0.1.0",
-  "description": "Purogy checkout UI extensions: free-shipping banner + last-chance upsell.",
+  "version": "0.2.0",
+  "description": "Purogy checkout UI extensions: post-purchase reconvert offer on the thank-you page.",
   "scripts": {
     "dev": "shopify app dev",
     "build": "shopify app build",
     "deploy": "shopify app deploy"
   },
   "dependencies": {
-    "@shopify/ui-extensions": "^2026.1.0",
-    "@shopify/ui-extensions-react": "^2026.1.0",
-    "react": "^18.3.0"
+    "@preact/signals": "^2.0.0",
+    "@shopify/ui-extensions": "2026.1.5",
+    "preact": "^10.24.0"
   },
   "devDependencies": {
-    "@shopify/app": "^4.1.0",
-    "@shopify/cli": "^4.1.0",
+    "@shopify/cli": "^4.5.2",
     "typescript": "^5.5.4"
   }
 }

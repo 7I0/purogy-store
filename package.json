@@ -6,11 +6,11 @@
   "scripts": {
     "products:create": "node scripts/01-products.mjs",
     "discounts:create": "node scripts/02-discounts-shipping.mjs",
-    "theme:pull": "shopify theme pull --store purogy.co --path theme",
-    "theme:dev": "shopify theme dev --store purogy.co --path theme",
+    "theme:pull": "shopify theme pull --store 1xf71m-6q.myshopify.com --path theme",
+    "theme:dev": "shopify theme dev --store 1xf71m-6q.myshopify.com --path theme",
     "theme:push:draft": "node scripts/03-publish-theme.mjs",
     "theme:check": "shopify theme check --path theme",
-    "theme:list": "shopify theme list --store purogy.co",
+    "theme:list": "shopify theme list --store 1xf71m-6q.myshopify.com",
     "go": "npm run products:create && npm run discounts:create && npm run theme:push:draft"
   },
   "devDependencies": {

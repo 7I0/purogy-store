@@ -1,14 +1,24 @@
 api_version = "2026-01"
 
+# The Plus-only purchase.checkout.block.render target was removed rather than
+# debugged: Purogy is on Advanced, so it could never have rendered. The thank-you
+# page is the reconvert surface this plan actually gets.
+
 [[extensions]]
 type = "ui_extension"
-name = "Purogy shipping banner"
+name = "Purogy post-purchase offer"
 handle = "purogy-shipping-banner"
+uid = "ec7144d8-b0dc-15ac-f45c-660b0db12c162a2c0794"
 
-[[extensions.targeting]]
-module = "./src/Checkout.tsx"
-target = "purchase.checkout.block.render"
+  [[extensions.targeting]]
+  module = "./src/ThankYou.tsx"
+  target = "purchase.thank-you.block.render"
+  # Top of the page, above the order status card. Shopify's own confirmation and
+  # order detail cards can't be slimmed down on this plan, so the only way to give
+  # the offer the page is to put it first and let the receipt sit underneath.
+  default_placement = "ORDER_STATUS1"
 
-[[extensions.targeting]]
-module = "./src/ThankYou.tsx"
-target = "purchase.thank-you.block.render"
+# The order status page would be a free second impression, but in 2026-01 it is a
+# customer-account surface (customer-account.order-status.block.render) with its
+# own API shape, not a purchase.* target. Worth adding once the thank-you numbers
+# justify porting the component.
